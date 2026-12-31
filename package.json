@@ -1,0 +1,30 @@
+{
+  "name": "opencode-dl-new-auth",
+  "version": "0.1.0",
+  "description": "OpenCode and Magpie provider plugin for dl.new",
+  "type": "module",
+  "main": "./opencode.mjs",
+  "files": [
+    "index.mjs",
+    "opencode.mjs",
+    "opencode2.mjs",
+    "index.test.mjs",
+    "README.md",
+    "LICENSE",
+    "NOTICE.md"
+  ],
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "magpie",
+    "dl.new",
+    "openai-compatible"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test"
+  },
+  "exports": {
+    ".": "./opencode2.mjs"
+  }
+}
