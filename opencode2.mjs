@@ -94,7 +94,7 @@ export function fieldsOf(prompts) {
   const out = []
   for (const p of prompts ?? []) {
     if (!p?.key) continue
-    const f = { key: String(p.key), type: "string", title: String(p.message ?? p.key) }
+    const f = { key: String(p.key), type: p.type === "password" ? "password" : "string", title: String(p.message ?? p.key) }
     if (p.placeholder) f.placeholder = String(p.placeholder)
     if (p.type === "select" && Array.isArray(p.options))
       f.options = p.options.map((o) => ({ value: String(o.value), label: String(o.label ?? o.value), ...(o.hint ? { description: String(o.hint) } : {}) }))
@@ -214,6 +214,7 @@ export function modelOf(providerID, provider, key, m) {
     modelID: String(m.api?.id ?? m.id ?? key),
     providerID,
     name: String(m.name ?? key),
+    ...(m.family ? { family: String(m.family) } : {}),
     capabilities: {
       tools: caps.toolcall ?? m.tool_call ?? true,
       input: input.length ? input : ["text"],

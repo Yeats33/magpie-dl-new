@@ -1,30 +1,47 @@
 {
   "name": "opencode-dl-new-auth",
-  "version": "0.1.0",
-  "description": "OpenCode and Magpie provider plugin for dl.new",
+  "version": "0.2.0",
+  "description": "OpenCode and Magpie provider plugin for dl.new models and MCP",
   "type": "module",
   "main": "./opencode.mjs",
   "files": [
     "index.mjs",
+    "mcp.mjs",
     "opencode.mjs",
     "opencode2.mjs",
     "index.test.mjs",
     "README.md",
     "LICENSE",
-    "NOTICE.md"
+    "NOTICE.md",
+    "assets/dl-new-icon.svg"
   ],
   "keywords": [
     "opencode",
     "opencode-plugin",
     "magpie",
+    "magpie-plugin",
     "dl.new",
-    "openai-compatible"
+    "openai-compatible",
+    "mcp"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Yeats33/magpie-dl-new.git"
+  },
+  "magpie": {
+    "name": "dl.new",
+    "summary": {
+      "en": "dl.new models and a managed Streamable HTTP MCP connection.",
+      "zh": "dl.new 模型与可管理的 Streamable HTTP MCP 连接。"
+    },
+    "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJkbC5uZXcgcGx1Z2luIGljb24iPgogIDxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSI1NiIgaGVpZ2h0PSI1NiIgcng9IjE0IiBmaWxsPSIjMWYyOTNkIi8+CiAgPHBhdGggZD0ibTE4IDE4IDE0IDE0IDE0LTE0IiBmaWxsPSJub25lIiBzdHJva2U9IiM3Y2QzZmIiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0ibTE4IDQ2IDE0LTE0IDE0IDE0IiBmaWxsPSJub25lIiBzdHJva2U9IiM2MGE0ZjgiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPg=="
+  },
   "scripts": {
     "test": "node --test"
   },
   "exports": {
-    ".": "./opencode2.mjs"
+    ".": "./opencode2.mjs",
+    "./server": "./opencode.mjs"
   }
 }
